@@ -298,7 +298,7 @@ class Uploader(object):
 
             # Make sure it's a supported extension.
             dummy, ext = os.path.splitext(full_filename)
-            if ext in self.supported:
+            if ext in self.supported and not os.path.isdir(full_filename):
                 self.files.append(full_filename)
 
             # Recurse into subdirectories.
